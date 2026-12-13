@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="vi" data-bs-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absolute Cinema — Xem phim (watch.html)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #161922;
+      --card: #1d212d;
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f8f9fa;
+      --muted: #adb5bd;
+      --accent: #e50914;
+      --accent-hover: #c40812;
+    }
+    body.light-mode {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --border: rgba(0, 0, 0, 0.12);
+      --text: #181a1f;
+      --muted: #5a6270;
+    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; }
+    .font-mono-num { font-family: 'Red Hat Mono', monospace; font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; overflow: hidden; }
+    .ac-navbar, .ac-footer { background-color: var(--surface); border-color: var(--border); }
+    .ac-brand-badge { background-color: var(--accent); color: #ffffff; font-weight: 800; padding: 0.3rem 0.65rem; border-radius: 0.4rem; }
+    .ac-panel { background-color: var(--card); border: 1px solid var(--border); border-radius: 0.75rem; }
+    .ac-btn-primary { background-color: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+    .ac-btn-primary:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
+    .ac-ep-btn { border: 1px solid var(--border); background-color: var(--surface); color: var(--text); font-weight: 600; }
+    .ac-ep-btn.active { background-color: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .ac-player-box { position: relative; aspect-ratio: 16 / 9; border-radius: 0.75rem; overflow: hidden; background-color: #090b0f; border: 1px solid var(--border); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="min-vh-100 d-flex flex-column">
+
+    <header class="sticky-top ac-navbar border-bottom">
+      <nav class="navbar navbar-expand-lg py-2">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="./index.html">
+            <span class="ac-brand-badge">ABSOLUTE</span>
+            <span class="fw-bold">CINEMA</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse gap-3" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item"><a class="nav-link" href="./index.html">Trang chủ</a></li>
+              <li class="nav-item"><a class="nav-link" href="./search.html">Tìm kiếm</a></li>
+              <li class="nav-item"><a class="nav-link" href="./watchlist.html">Watchlist</a></li>
+              <li class="nav-item"><a class="nav-link" href="./profile.html">Hồ sơ</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+              <button id="theme-toggle-btn" type="button" class="btn btn-sm d-inline-flex align-items-center gap-1" style="color: var(--text); border: 1px solid var(--border);">
+                <span id="theme-icon" class="material-symbols-outlined" style="font-size: 18px;">light_mode</span>
+                <span id="theme-label">Sáng</span>
+              </button>
+              <a href="./login.html" class="btn ac-btn-primary btn-sm">Đăng nhập</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-grow-1 py-4">
+      <div class="container d-flex flex-column gap-4">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="./index.html" class="text-decoration-none">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="./info.html?id=squid-game-2" class="text-decoration-none">Squid Game: Mùa 2</a></li>
+            <li class="breadcrumb-item active" aria-current="page" id="player-ep-crumb">Tập 1</li>
+          </ol>
+        </nav>
+
+        <!-- Trình phát video & Thanh điều khiển -->
+        <section aria-label="Trình phát phim">
+          <div class="ac-player-box d-flex flex-column justify-content-between">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKMpbe4n0CGnO3Fm2sKDKlVvzg0tXsknI8jY8Wx8rrybMTezgmcXwUBWANm_Hsmo-GE78ZSWyxlu0SxBqcdGQuRu8LbwwdW_2m3-kwkpuHtYbB3m5fYDudDyvYRUy7OM0dfQDUVLGwAI71lMjVRz8eqzwdgm1eivxZqU4UipeVGd7cmhh297vKDQ95IM8P7WW8FEVot-0xt4gCNWqIVPtslMcb93ruxFs_2KTZ9Upju5Gi9ehIG14C-eMe" alt="Khung phát phim Squid Game 2" class="position-absolute top-0 start-0 w-100 h-100" style="object-fit: cover; opacity: 0.55;">
+            <div class="position-relative z-1 p-3 d-flex justify-content-between align-items-center">
+              <span class="badge text-bg-danger" id="player-ep-badge">Tập 1 · Bánh Mì Và Vé Số</span>
+              <div class="d-flex gap-2">
+                <button id="sub-toggle-btn" type="button" class="btn btn-dark btn-sm border border-secondary">Phụ đề Việt</button>
+                <span class="badge bg-dark border border-secondary d-flex align-items-center font-mono-num">4K UHD</span>
+              </div>
+            </div>
+
+            <div class="position-relative z-1 d-flex justify-content-center align-items-center my-auto">
+              <button id="play-toggle-btn" type="button" aria-label="Phát hoặc tạm dừng" class="btn rounded-circle d-flex align-items-center justify-content-center" style="width: 72px; height: 72px; background-color: rgba(229,9,20,0.92); color: #ffffff;">
+                <span id="play-toggle-icon" class="material-symbols-outlined" style="font-size: 38px; font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </button>
+            </div>
+
+            <div class="position-relative z-1 p-3" style="background: linear-gradient(0deg, rgba(0,0,0,0.88) 0%, transparent 100%);">
+              <div class="progress mb-2" style="height: 6px;">
+                <div id="video-progress" class="progress-bar bg-danger" role="progressbar" style="width: 28%;"></div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center text-white small font-mono-num">
+                <span id="video-status-text">14:22 / 51:40 · Sẵn sàng phát</span>
+                <span>Server VIP #1</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chọn tập phim -->
+        <section class="ac-panel p-4" aria-label="Danh sách tập phim">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h1 class="h5 fw-bold mb-0">Squid Game: Mùa 2 — Chọn Tập</h1>
+            <span class="small font-mono-num" style="color: var(--muted);">7 tập Full HD</span>
+          </div>
+          <div class="d-flex flex-wrap gap-2" id="episode-list">
+            <button type="button" data-ep="1" data-title="Tập 1 · Bánh Mì Và Vé Số" class="btn btn-sm px-3 ac-ep-btn active">Tập 1</button>
+            <button type="button" data-ep="2" data-title="Tập 2 · Tiệc Halloween" class="btn btn-sm px-3 ac-ep-btn">Tập 2</button>
+            <button type="button" data-ep="3" data-title="Tập 3 · 001" class="btn btn-sm px-3 ac-ep-btn">Tập 3</button>
+            <button type="button" data-ep="4" data-title="Tập 4 · Sáu Chân" class="btn btn-sm px-3 ac-ep-btn">Tập 4</button>
+            <button type="button" data-ep="5" data-title="Tập 5 · Thêm Một Ván Nữa" class="btn btn-sm px-3 ac-ep-btn">Tập 5</button>
+            <button type="button" data-ep="6" data-title="Tập 6 · O X" class="btn btn-sm px-3 ac-ep-btn">Tập 6</button>
+            <button type="button" data-ep="7" data-title="Tập 7 · Bạn Hay Thù" class="btn btn-sm px-3 ac-ep-btn">Tập 7</button>
+          </div>
+        </section>
+
+        <!-- Bình luận & Gợi ý phim tương tự -->
+        <div class="row g-4">
+          <div class="col-12 col-lg-7">
+            <section class="ac-panel p-4 h-100" aria-label="Bình luận tập phim">
+              <h2 class="h5 fw-bold mb-3">Bình luận khi xem (<span id="watch-comment-count" class="font-mono-num">1</span>)</h2>
+              <form id="watch-comment-form" class="mb-3">
+                <div class="input-group">
+                  <input id="watch-comment-input" type="text" class="form-control" placeholder="Viết bình luận về tập này..." required>
+                  <button type="submit" class="btn ac-btn-primary">Gửi</button>
+                </div>
+              </form>
+              <div id="watch-comments-list" class="d-flex flex-column gap-2"></div>
+            </section>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <section class="ac-panel p-4 h-100" aria-label="Gợi ý phim tương tự">
+              <h2 class="h5 fw-bold mb-3">Gợi ý phim tương tự</h2>
+              <div class="d-flex flex-column gap-3">
+                <a href="./info.html?id=arcane-2" class="text-decoration-none d-flex align-items-center gap-3 p-2 rounded border" style="color: var(--text); border-color: var(--border);">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDt6fO_B5pUH_Va-bZ8A7iQhuYi9KcTlq2548HJHdb2D8xw6YeZ7GPjVaK6eA_Rh5H7b-QXHmTrZmAZf3tllnM0Mhr9c5Z3Zogd-8LpZs4QGySJ4ojr4oGz5MnTg7yYYWbSkiVtuYH4S1uqAVeSLid5GFT1Ub1BVDpCiK6TMT5-qSBWsA-sMXSpN6cipr-pJV7Ws885XFYXVOkfnlEJBWixYoxfmFOtzb2uvKruLivqvR1QCEToXCBcqO4" alt="Arcane 2" class="rounded" style="width: 52px; height: 74px; object-fit: cover;">
+                  <div>
+                    <div class="fw-bold small">Arcane: Mùa 2</div>
+                    <div class="small" style="color: var(--muted);">Hoạt hình · ★ 9.0</div>
+                  </div>
+                </a>
+                <a href="./info.html?id=dune-2" class="text-decoration-none d-flex align-items-center gap-3 p-2 rounded border" style="color: var(--text); border-color: var(--border);">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiNp1l1L7XtsYhKGDnrEbzys-ygur7xfpn7kPD4cZRrJPaIg250YGoIN26jw7QHSp2g-kUwyvFZyPeZWn3ES2QE0AEXB-r-x2Hn0LEJn3JJxfMl7MKTxkCtArA-hUOrZgUrQH31VhEH5-1X-X2sVll74JGjukoc7amb64UTYW0eAMKSuZ5nn9ySnP9AXlg12f9VB12BPphEcFs0gpMZZEPLHGJ87HyC6nqeqhD7ECtygimoRCt55_F" alt="Dune 2" class="rounded" style="width: 52px; height: 74px; object-fit: cover;">
+                  <div>
+                    <div class="fw-bold small">Dune: Hành Tinh Cát 2</div>
+                    <div class="small" style="color: var(--muted);">Viễn tưởng · ★ 8.8</div>
+                  </div>
+                </a>
+                <a href="./info.html?id=stranger-things" class="text-decoration-none d-flex align-items-center gap-3 p-2 rounded border" style="color: var(--text); border-color: var(--border);">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrASdji7YXMhGzqsqfVSXqTaYAm2vPVFpLHtCLij58C6GTnvb9jA3q-ueTz8DDxpt8Qonfpm6siY7wsu4IhNZHuHmJBDdv-APvbWnq7iT9CmQCtauu8tF4RkXV4DKtpViY6cyv6NV_3T5TGIJfn1wIZYz5hyVGZUZxqKzjUc6hlGcJ868Xx2lj98iRLjh5AJPwqVclCBGgkgGUgy0Ttvm2Tk74mck6W_e9jxqMAfHOGEz_DxEmE_EtA1fv1f7bQyNt8V" alt="Stranger Things" class="rounded" style="width: 52px; height: 74px; object-fit: cover;">
+                  <div>
+                    <div class="fw-bold small">Stranger Things</div>
+                    <div class="small" style="color: var(--muted);">Kinh dị · ★ 8.7</div>
+                  </div>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="ac-footer border-top py-4 mt-auto" style="color: var(--muted);">
+      <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 small">
+        <div class="d-flex align-items-center gap-2">
+          <span class="ac-brand-badge py-0 px-2">ABSOLUTE CINEMA</span>
+          <span>Dự án Web Developer Advanced (JSA - MindX)</span>
+        </div>
+        <div class="d-flex gap-3">
+          <a href="./index.html" class="text-decoration-none" style="color: inherit;">Trang chủ</a>
+          <a href="./watchlist.html" class="text-decoration-none" style="color: inherit;">Watchlist</a>
+          <a href="./profile.html" class="text-decoration-none" style="color: inherit;">Hồ sơ</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      function readLS(key, fallback) {
+        try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+      }
+      function writeLS(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      function applyTheme(mode) {
+        const isLight = mode === 'light';
+        document.body.classList.toggle('light-mode', isLight);
+        document.documentElement.setAttribute('data-bs-theme', isLight ? 'light' : 'dark');
+        document.getElementById('theme-icon').textContent = isLight ? 'dark_mode' : 'light_mode';
+        document.getElementById('theme-label').textContent = isLight ? 'Tối' : 'Sáng';
+      }
+      let currentTheme = 'dark';
+      try { currentTheme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+      applyTheme(currentTheme);
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        currentTheme = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+        try { localStorage.setItem('theme', currentTheme); } catch (e) {}
+        applyTheme(currentTheme);
+      });
+
+      // Play/Pause
+      let playing = false;
+      document.getElementById('play-toggle-btn').addEventListener('click', () => {
+        playing = !playing;
+        document.getElementById('play-toggle-icon').textContent = playing ? 'pause' : 'play_arrow';
+        document.getElementById('video-status-text').textContent = playing ? '14:25 / 51:40 · Đang phát' : '14:25 / 51:40 · Tạm dừng';
+      });
+
+      // Subtitle toggle
+      let subMode = 'Phụ đề Việt';
+      document.getElementById('sub-toggle-btn').addEventListener('click', (e) => {
+        subMode = subMode === 'Phụ đề Việt' ? 'Thuyết minh Việt' : 'Phụ đề Việt';
+        e.target.textContent = subMode;
+      });
+
+      // Episode switcher
+      document.querySelectorAll('#episode-list .ac-ep-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#episode-list .ac-ep-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('player-ep-badge').textContent = btn.getAttribute('data-title');
+          document.getElementById('player-ep-crumb').textContent = `Tập ${btn.getAttribute('data-ep')}`;
+        });
+      });
+
+      // Comments
+      const currentUser = readLS('currentUser', null);
+      const username = currentUser && currentUser.username ? currentUser.username : 'guest';
+      const commentsKey = 'comments-squid-game-2';
+      let comments = readLS(commentsKey, [{ username: 'honganh', content: 'Tập 1 mở màn quá hồi hộp!', createdAt: '13/12/2026' }]);
+
+      function renderComments() {
+        document.getElementById('watch-comment-count').textContent = String(comments.length);
+        document.getElementById('watch-comments-list').innerHTML = comments.map((c) => `
+          <div class="p-2 rounded border" style="border-color: var(--border); background-color: var(--surface);">
+            <div class="d-flex justify-content-between small">
+              <strong>${c.username}</strong>
+              <span class="font-mono-num" style="color: var(--muted);">${c.createdAt}</span>
+            </div>
+            <p class="mb-0 small">${c.content}</p>
+          </div>
+        `).join('');
+      }
+      renderComments();
+
+      document.getElementById('watch-comment-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('watch-comment-input');
+        const txt = (inp.value || '').trim();
+        if (!txt) return;
+        comments.unshift({ username, content: txt, createdAt: new Date().toLocaleDateString('vi-VN') });
+        writeLS(commentsKey, comments);
+        inp.value = '';
+        renderComments();
+      });
+    })();
+  </script>
+
+
+</body></html>
